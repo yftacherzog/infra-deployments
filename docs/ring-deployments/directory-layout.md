@@ -243,6 +243,7 @@ Promoted resources (image refs and base-snapshot) and ring-authored resources (E
 > ├── kustomization.yaml              # resources: [invariant], components: [cr/*], patches: [release-config.yaml]
 > ├── invariant/                      # Kargo-promoted content only
 > │   ├── kustomization.yaml          # upstream ref (?ref=SHA), images block, konflux.yaml
+> │   ├── build-pipeline-overrides.yaml  # downstream-only pipeline bundle pins
 > │   └── konflux.yaml                # minimal CR shell
 > ├── cr/                             # ring-owned CR overlay components (team-owned, with OWNERS)
 > │   ├── build/

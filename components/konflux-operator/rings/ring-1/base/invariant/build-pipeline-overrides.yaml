@@ -1,0 +1,20 @@
+apiVersion: konflux.konflux-ci.dev/v1alpha1
+kind: Konflux
+metadata:
+  name: konflux
+spec:
+  buildService:
+    spec:
+      pipelineConfig:
+        defaultPipelineName: docker-build-oci-ta
+        pipelines:
+          - name: fbc-builder
+            bundle: quay.io/konflux-ci/tekton-catalog/pipeline-fbc-builder@sha256:12f16a4a48281dc68c6762473108259520468aeee810ef1573df9f047f407d05
+            description: "Build and validate File Based Catalogs"
+            additionalParams:
+              - build-platforms
+          - name: docker-build-multi-platform-oci-ta
+            bundle: quay.io/konflux-ci/tekton-catalog/pipeline-docker-build-multi-platform-oci-ta@sha256:fb3b7a9ea1aa166867f91416166224b8ee9de6fda98767407eef4206ea3a12fd
+            description: "Build multi-platform container images with secure data transfer for the pipelines"
+            additionalParams:
+              - build-platforms

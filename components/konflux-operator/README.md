@@ -32,6 +32,7 @@ rings/
         ...
       invariant/
         kustomization.yaml        # remote operator + images + konflux.yaml
+        build-pipeline-overrides.yaml  # downstream-only pipeline bundle pins
         konflux.yaml              # minimal Konflux CR shell
 ```
 
@@ -49,6 +50,7 @@ it cannot reference files outside its own directory tree.
 Only the **invariant content** in `rings/ring-N/base/invariant/` is promoted by Kargo:
 - Upstream remote ref (the `?ref=` in `resources`)
 - Image tags (the `images` block)
+- Downstream-only build pipeline bundle digests
 - Base `Konflux` CR (`konflux.yaml`)
 
 The `cr/` overlay patches and `release-config.yaml` live inside each ring's `base/`

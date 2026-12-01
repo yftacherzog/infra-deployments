@@ -4,6 +4,9 @@ resources:
   - https://github.com/konflux-ci/konflux-ci/operator/config/default?ref=2c522a51296f01b4cf32a4540386ae0a253bb3fb
   - konflux.yaml
 
+patches:
+  - path: build-pipeline-overrides.yaml
+
 images:
   - name: localhost/konflux-operator
     newName: quay.io/konflux-ci/konflux-operator
